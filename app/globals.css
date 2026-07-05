@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: #0A0A0B;
+  color: #F5F3EE;
+}
+
+::selection {
+  background: #C9A227;
+  color: #0A0A0B;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0B;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2E;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A227;
+}
+
+.glass {
+  background: rgba(19, 19, 22, 0.55);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #E8C766 0%, #C9A227 45%, #8A7220 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Topographic contour-line pattern — the site's recurring signature motif */
+.contour-bg {
+  background-image:
+    repeating-radial-gradient(circle at 30% 40%, rgba(201,162,39,0.06) 0, rgba(201,162,39,0.06) 1px, transparent 1px, transparent 26px),
+    repeating-radial-gradient(circle at 75% 65%, rgba(245,243,238,0.04) 0, rgba(245,243,238,0.04) 1px, transparent 1px, transparent 38px);
+}
+
+.divider-contour {
+  height: 2px;
+  width: 100%;
+  background-image: linear-gradient(90deg, transparent 0%, rgba(201,162,39,0.5) 20%, rgba(201,162,39,0.15) 50%, rgba(201,162,39,0.5) 80%, transparent 100%);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal.is-visible {
+  animation: fade-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(201,162,39,0.10) 0%, rgba(201,162,39,0) 70%);
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  transition: opacity 0.3s ease;
+}
